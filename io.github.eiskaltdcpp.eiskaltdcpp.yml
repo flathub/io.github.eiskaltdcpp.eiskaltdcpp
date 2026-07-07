@@ -42,11 +42,16 @@ modules:
     builddir: true
     config-opts:
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
-      - -DINSTALL_METAINFO=ON
       - -DUSE_JS=ON
+      - -DUSE_XATTR=ON
+      - -DENABLE_STACKTRACE=ON
+      - -DINSTALL_METAINFO=ON
+      - -DINSTALL_QT_TRANSLATIONS=ON
     sources:
       - type: git
         url: https://github.com/eiskaltdcpp/eiskaltdcpp.git
         commit: 697db4b03e3d9ffa48b3d4c74fd043dee7663266
       - type: patch
         path: metainfo.patch
+    post-install:
+      - desktop-file-edit --set-key=StartupWMClass --set-value=eiskaltdcpp-qt ${FLATPAK_DEST}/share/applications/eiskaltdcpp-qt.desktop
